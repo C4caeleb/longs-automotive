@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta name="description" content="Long's Automotive is an auto repair shop serving Menifee, CA and nearby communities.">
+  <title>Long's Automotive | Menifee, CA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Racing+Sans+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --black: #0d0d0f;
+      --dark: #171719;
+      --gray: #2a2a2e;
+      --mid: #8a8a90;
+      --line: #dedee1;
+      --offwhite: #f4f4f5;
+      --white: #fff;
+      --red: #d62828;
+      --display: "Bruno Ace", "Arial Black", system-ui, sans-serif;
+      --racing: "Racing Sans One", Impact, sans-serif;
+      --body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --content: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--body);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+    }
+    .wrap {
+      width: min(var(--content), calc(100% - 48px));
+      margin-inline: auto;
+    }
+    .topbar {
+      min-height: 34px;
+      padding: 5px 24px;
+      background: var(--red);
+      color: var(--white);
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .topbar-inner {
+      width: min(var(--content), 100%);
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .topbar a { text-decoration: none; }
+    .site-header {
+      position: relative;
+      z-index: 10;
+      background: var(--black);
+      color: var(--white);
+      border-bottom: 1px solid #ffffff18;
+    }
+    .header-inner {
+      min-height: 82px;
+      width: min(var(--content), calc(100% - 48px));
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      color: var(--white);
+      text-decoration: none;
+      font: 1.05rem/1.25 var(--display);
+      letter-spacing: -.045em;
+      white-space: nowrap;
+    }
+    .brand small {
+      display: block;
+      margin-top: 4px;
+      color: #b9b9bd;
+      font: 700 .58rem/1.2 var(--body);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .nav-wrap { display: flex; align-items: center; gap: 24px; }
+    .main-nav { display: flex; align-items: center; gap: 24px; }
+    .main-nav a {
+      position: relative;
+      padding: 8px 0;
+      color: #e7e7e9;
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .main-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: 1px;
+      left: 0;
+      height: 2px;
+      background: var(--red);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s ease;
+    }
+    .main-nav a:hover::after,
+    .main-nav a[aria-current="page"]::after { transform: scaleX(1); }
+    .call-button, .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border: 0;
+      background: var(--red);
+      color: var(--white);
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .call-button:hover, .button:hover { background: #b91f1f; transform: translateY(-2px); }
+    .menu-toggle {
+      display: none;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid #ffffff55;
+      background: transparent;
+      color: var(--white);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background-color: var(--black);
+      background-image:
+        linear-gradient(90deg, rgba(13,13,15,.96) 0%, rgba(13,13,15,.77) 46%, rgba(13,13,15,.28) 100%),
+        linear-gradient(0deg, rgba(13,13,15,.38), transparent 45%),
+        url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1600&q=80");
+      background-position: center;
+      background-size: cover;
+      color: var(--white);
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      right: -2%;
+      bottom: 0;
+      left: -2%;
+      height: 42px;
+      background: var(--white);
+      content: "";
+      clip-path: polygon(0 78%, 100% 0, 100% 100%, 0 100%);
+    }
+    .hero-content { width: min(var(--content), calc(100% - 48px)); margin: auto; padding: 76px 0 100px; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--red);
+      font-size: .75rem;
+      font-weight: 850;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      max-width: 850px;
+      margin: 0 0 18px;
+      font: clamp(2.6rem, 7.8vw, 6.4rem)/1.04 var(--display);
+      letter-spacing: -.075em;
+    }
+    .hero-subtitle { margin: 0 0 30px; color: #e1e1e3; font-size: clamp(1rem, 2vw, 1.35rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+    .hero-actions .button { min-height: 58px; padding-inline: 25px; font-size: 1rem; }
+    .hero-actions .button span { font-size: 1.15rem; }
+    .rating-board {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 58px;
+      padding: 8px 17px;
+      border: 1px solid #ffffff48;
+      background: #0d0d0fbd;
+      color: var(--white);
+    }
+    .rating-board strong { font: 1.35rem var(--racing); letter-spacing: .04em; }
+    .rating-board span { color: #c6c6c9; font-size: .67rem; font-weight: 800; letter-spacing: .12em; }
+    .section { padding: 92px 0; }
+    .section.offwhite { background: var(--offwhite); }
+    .section-head { max-width: 690px; margin-bottom: 38px; }
+    .section-title {
+      margin: 0;
+      font: clamp(1.8rem, 4vw, 3rem)/1.16 var(--display);
+      letter-spacing: -.055em;
+    }
+    .section-intro { margin: 16px 0 0; color: #55555b; max-width: 630px; }
+    .feature-grid, .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature-card, .service-card {
+      position: relative;
+      min-height: 205px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+    .number {
+      display: inline-block;
+      margin-bottom: 22px;
+      color: var(--red);
+      font: 1rem var(--racing);
+      letter-spacing: .1em;
+    }
+    .feature-card h3, .service-card h3 { margin: 0 0 10px; font-size: 1.08rem; }
+    .feature-card p, .service-card p { margin: 0; color: #5e5e64; font-size: .94rem; }
+    .feature-card::before, .service-card::before {
+      position: absolute;
+      top: 0;
+      left: 28px;
+      width: 42px;
+      height: 3px;
+      background: var(--red);
+      content: "";
+    }
+    .service-preview { background: var(--black); color: var(--white); }
+    .service-preview .section-intro { color: #b9b9bd; }
+    .service-preview .section-title { color: var(--white); }
+    .service-preview .service-card { min-height: 175px; border-color: #39393d; background: #171719; }
+    .service-preview .service-card p { color: #b9b9bd; }
+    .service-icon { display: block; margin-bottom: 12px; font-size: 1.55rem; }
+    .service-preview .number { margin-bottom: 10px; }
+    .section-link { margin-top: 30px; }
+    .review-band {
+      position: relative;
+      padding: 34px 0;
+      background: var(--offwhite);
+      overflow: hidden;
+    }
+    .review-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .review-copy { margin: 0; color: #4e4e54; }
+    .review-score { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+    .review-score strong { color: var(--red); font: 2.2rem var(--racing); }
+    .review-score span { font-size: .75rem; font-weight: 800; letter-spacing: .1em; }
+    .cta-band {
+      position: relative;
+      padding: 74px 0 90px;
+      background: var(--red);
+      color: var(--white);
+      clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 100%);
+    }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .cta-band h2 { margin: 0; font: clamp(1.55rem, 3.4vw, 2.6rem)/1.2 var(--display); letter-spacing: -.05em; }
+    .cta-band p { margin: 8px 0 0; color: #ffe5e5; }
+    .button.light { background: var(--white); color: var(--black); }
+    .button.light:hover { background: #ececef; }
+    .page-hero {
+      position: relative;
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--black);
+      color: var(--white);
+      clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
+    }
+    .page-hero::after {
+      position: absolute;
+      right: 0;
+      bottom: 23px;
+      width: 160px;
+      height: 4px;
+      background: var(--red);
+      content: "";
+      transform: skewX(-40deg);
+    }
+    .page-hero .wrap { padding: 38px 0 60px; }
+    .page-hero h1 { margin: 0; font: clamp(2rem, 5vw, 3.6rem)/1.15 var(--display); letter-spacing: -.06em; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 50px; }
+    .about-copy p { color: #515158; }
+    .about-photo {
+      min-height: 370px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--black);
+      box-shadow: 14px 14px 0 var(--offwhite);
+    }
+    .about-photo img { display: block; width: 100%; height: 100%; min-height: 370px; object-fit: cover; }
+    .credentials {
+      margin-top: 24px;
+      padding: 15px 18px;
+      border-left: 3px solid var(--red);
+      background: var(--offwhite);
+      font-weight: 700;
+    }
+    .service-grid.full { grid-template-columns: repeat(3, 1fr); }
+    .service-grid.full .service-card { min-height: 210px; }
+    .note { margin: 30px 0 0; color: #55555b; font-weight: 650; }
+    .hours-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table th, .hours-table td { padding: 17px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+    .hours-table th { font-weight: 750; }
+    .hours-table td { text-align: right; }
+    .hours-table .closed { color: #77777d; }
+    .location-card { padding: 27px; border: 1px solid var(--line); background: var(--offwhite); }
+    .location-card address { margin: 8px 0 20px; font-style: normal; }
+    .location-card p { margin: 0 0 22px; }
+    .location-card a:not(.button) { font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 50px; }
+    .contact-details { padding: 28px; background: var(--offwhite); }
+    .contact-details address { margin: 6px 0 22px; font-style: normal; }
+    .contact-details a:not(.button) { font-weight: 750; }
+    .contact-details p { margin-bottom: 22px; }
+    .form-card { padding: 30px; border: 1px solid var(--line); }
+    .form-card h2 { margin-bottom: 8px; font-size: 1.4rem; }
+    .form-note { color: #5c5c62; font-size: .9rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 23px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: .82rem; font-weight: 750; }
+    .field input, .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #bcbcc1;
+      border-radius: 0;
+      background: var(--white);
+      color: var(--black);
+    }
+    .field textarea { min-height: 125px; resize: vertical; }
+    .form-status { min-height: 1.5em; margin: 14px 0 0; color: var(--gray); font-size: .88rem; }
+    .site-footer { background: var(--black); color: var(--white); }
+    .checker {
+      height: 10px;
+      background-color: #171719;
+      background-image:
+        linear-gradient(45deg, #ffffff0b 25%, transparent 25%, transparent 75%, #ffffff0b 75%),
+        linear-gradient(45deg, #ffffff0b 25%, transparent 25%, transparent 75%, #ffffff0b 75%);
+      background-position: 0 0, 5px 5px;
+      background-size: 10px 10px;
+    }
+    .footer-main { padding: 45px 0 35px; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 30px; }
+    .footer-brand { margin-bottom: 10px; font: 1.05rem var(--display); }
+    .footer-main p, .footer-main address { margin: 0 0 8px; color: #bdbdc1; font-size: .9rem; font-style: normal; }
+    .footer-main a { color: #e5e5e7; text-decoration: none; }
+    .footer-main a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+    .footer-nav a { font-size: .88rem; }
+    .copyright { padding: 15px 0; border-top: 1px solid #ffffff1c; color: #9d9da2; font-size: .76rem; }
+
+    @media (max-width: 900px) {
+      .header-inner { gap: 16px; }
+      .nav-wrap { gap: 14px; }
+      .main-nav { gap: 15px; }
+      .call-button { padding-inline: 14px; }
+      .feature-grid, .service-grid, .service-grid.full { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .hours-layout, .contact-grid { gap: 32px; }
+    }
+    @media (max-width: 700px) {
+      .wrap, .header-inner, .hero-content { width: min(100% - 36px, var(--content)); }
+      .topbar-inner { justify-content: center; flex-wrap: wrap; gap: 4px 15px; text-align: center; }
+      .header-inner { min-height: 74px; flex-wrap: wrap; padding: 13px 0; }
+      .brand { font-size: .95rem; }
+      .menu-toggle { display: inline-flex; align-items: center; }
+      .nav-wrap { width: 100%; display: none; align-items: stretch; flex-direction: column; gap: 12px; padding: 4px 0 12px; }
+      .nav-wrap.open { display: flex; }
+      .main-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 22px; }
+      .main-nav a { padding: 9px 0; }
+      .call-button { align-self: flex-start; }
+      .hero { min-height: 76vh; background-position: 58% center; }
+      .hero::after { height: 24px; clip-path: polygon(0 45%, 100% 0, 100% 100%, 0 100%); }
+      .hero-content { padding: 70px 0 80px; }
+      .hero h1 { font-size: clamp(2.35rem, 11vw, 4.3rem); }
+      .hero-actions { align-items: stretch; flex-direction: column; max-width: 320px; }
+      .hero-actions .button, .rating-board { width: 100%; }
+      .section { padding: 66px 0; }
+      .feature-grid, .service-grid, .service-grid.full { grid-template-columns: 1fr; }
+      .feature-card, .service-card { min-height: auto; }
+      .review-inner, .cta-inner { align-items: flex-start; flex-direction: column; }
+      .cta-band { padding: 65px 0 72px; clip-path: polygon(0 0, 100% 4%, 100% 100%, 0 100%); }
+      .page-hero { min-height: 210px; clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+      .page-hero::after { bottom: 15px; width: 100px; }
+      .about-grid, .hours-layout, .contact-grid { grid-template-columns: 1fr; }
+      .about-photo, .about-photo img { min-height: 280px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Mon–Fri · 8 AM–5 PM</span>
+      <span>Menifee, CA</span>
+      <a href="tel:+19519281966">(951) 928-1966</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" data-page="home" aria-label="Long's Automotive home">
+        LONG'S AUTOMOTIVE
+        <small>Auto Repair · Menifee, CA</small>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+        Menu
+      </button>
+      <div class="nav-wrap" id="site-navigation">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#home" data-page="home" aria-current="page">Home</a>
+          <a href="#about" data-page="about">About</a>
+          <a href="#services" data-page="services">Services</a>
+          <a href="#hours" data-page="hours">Hours</a>
+          <a href="#contact" data-page="contact">Contact</a>
+        </nav>
+        <a class="call-button" href="tel:+19519281966">Call Now <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page active" id="home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Menifee, CA · Auto Repair</p>
+          <h1 id="home-title">LONG'S<br>AUTOMOTIVE</h1>
+          <p class="hero-subtitle">Trusted Auto Repair in Menifee, CA</p>
+          <div class="hero-actions">
+            <a class="button" href="tel:+19519281966"><span aria-hidden="true">☎</span> (951) 928-1966</a>
+            <div class="rating-board" aria-label="Rated 4.8 stars from 121 reviews">
+              <strong>4.8 ★</strong>
+              <span>121 REVIEWS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="why-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">The workshop</p>
+            <h2 class="section-title" id="why-title">Why Choose Us</h2>
+            <p class="section-intro">A local auto repair shop serving Menifee and nearby communities, with dependable care for everyday vehicle needs.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="number">01</span>
+              <h3>Local to Menifee</h3>
+              <p>Serving Menifee, CA and nearby communities.</p>
+            </article>
+            <article class="feature-card">
+              <span class="number">02</span>
+              <h3>Everyday Auto Repair</h3>
+              <p>Call to discuss your vehicle's repair and maintenance needs.</p>
+            </article>
+            <article class="feature-card">
+              <span class="number">03</span>
+              <h3>Clear Next Step</h3>
+              <p>Get in touch to ask about the services you need.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section service-preview" aria-labelledby="preview-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">In the shop</p>
+            <h2 class="section-title" id="preview-title">Services at a glance</h2>
+            <p class="section-intro">Call to confirm the services you need.</p>
+          </div>
+          <div class="service-grid">
+            <article class="service-card">
+              <span class="number">01</span>
+              <span class="service-icon" aria-hidden="true">⚙</span>
+              <h3>General Auto Repair</h3>
+            </article>
+            <article class="service-card">
+              <span class="number">02</span>
+              <span class="service-icon" aria-hidden="true">↻</span>
+              <h3>Routine Maintenance</h3>
+            </article>
+            <article class="service-card">
+              <span class="number">03</span>
+              <span class="service-icon" aria-hidden="true">⌕</span>
+              <h3>Diagnostics</h3>
+            </article>
+          </div>
+          <div class="section-link">
+            <a class="button" href="#services" data-page="services">View all services <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <div class="review-band">
+        <div class="wrap review-inner">
+          <p class="review-copy">Long's Automotive · Auto repair shop</p>
+          <div class="review-score" aria-label="4.8 stars, 121 reviews">
+            <strong>4.8 ★</strong><span>121 REVIEWS</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="cta-band">
+        <div class="wrap cta-inner">
+          <div>
+            <h2>Need to talk through a repair?</h2>
+            <p>Call Long's Automotive in Menifee.</p>
+          </div>
+          <a class="button light" href="tel:+19519281966">(951) 928-1966</a>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="about" aria-labelledby="about-title">
+      <div class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">The workshop</p>
+          <h1 id="about-title">About Long's Automotive</h1>
+        </div>
+      </div>
+      <section class="section">
+        <div class="wrap about-grid">
+          <div class="about-copy">
+            <p class="eyebrow">Local auto repair</p>
+            <h2 class="section-title">Serving Menifee and nearby communities</h2>
+            <p>Long's Automotive is a local auto repair shop serving Menifee, CA and nearby communities.</p>
+            <p>Contact the shop to discuss your vehicle's repair or maintenance needs and confirm available services.</p>
+            <div class="credentials">Ask us about our technicians' qualifications.</div>
+          </div>
+          <div class="about-photo">
+            <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1200&q=80"
+                 alt="Mechanic working on a vehicle in an auto repair workshop"
+                 loading="lazy">
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="services" aria-labelledby="services-title">
+      <div class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">What we do</p>
+          <h1 id="services-title">Our Services</h1>
+        </div>
+      </div>
+      <section class="section offwhite">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Auto repair · Menifee</p>
+            <h2 class="section-title">Service information</h2>
+          </div>
+          <div class="service-grid full">
+            <article class="service-card"><span class="number">01</span><span class="service-icon" aria-hidden="true">⚙</span><h3>General Auto Repair</h3></article>
+            <article class="service-card"><span class="number">02</span><span class="service-icon" aria-hidden="true">↻</span><h3>Routine Maintenance</h3></article>
+            <article class="service-card"><span class="number">03</span><span class="service-icon" aria-hidden="true">⌕</span><h3>Diagnostics</h3></article>
+            <article class="service-card"><span class="number">04</span><span class="service-icon" aria-hidden="true">◉</span><h3>Brakes</h3></article>
+            <article class="service-card"><span class="number">05</span><span class="service-icon" aria-hidden="true">▤</span><h3>Oil Changes</h3></article>
+            <article class="service-card"><span class="number">06</span><span class="service-icon" aria-hidden="true">☎</span><h3>Call for Details</h3></article>
+          </div>
+          <p class="note">Call to confirm the services you need.</p>
+          <p><a class="button" href="tel:+19519281966">Call (951) 928-1966</a></p>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="hours" aria-labelledby="hours-title">
+      <div class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">Visit the shop</p>
+          <h1 id="hours-title">Hours &amp; Location</h1>
+        </div>
+      </div>
+      <section class="section">
+        <div class="wrap hours-layout">
+          <div>
+            <p class="eyebrow">Shop hours</p>
+            <h2 class="section-title">When we're open</h2>
+            <table class="hours-table">
+              <tbody>
+                <tr><th scope="row">Mon–Fri</th><td>8 AM–5 PM</td></tr>
+                <tr><th scope="row">Sat–Sun</th><td class="closed">Closed</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="location-card">
+            <p class="eyebrow">Find us</p>
+            <h2 class="section-title">Long's Automotive</h2>
+            <address>27411 Ethanac Rd<br>Menifee, CA 92585</address>
+            <p><a href="tel:+19519281966">(951) 928-1966</a></p>
+            <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=27411+Ethanac+Rd,+Menifee,+CA+92585" target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="contact" aria-labelledby="contact-title">
+      <div class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">Get in touch</p>
+          <h1 id="contact-title">Contact Us</h1>
+        </div>
+      </div>
+      <section class="section offwhite">
+        <div class="wrap contact-grid">
+          <div class="contact-details">
+            <p class="eyebrow">Long's Automotive</p>
+            <h2 class="section-title">Talk with the shop</h2>
+            <p>Call to discuss your vehicle's needs or confirm services.</p>
+            <p><a href="tel:+19519281966">(951) 928-1966</a></p>
+            <address>27411 Ethanac Rd<br>Menifee, CA 92585</address>
+            <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=27411+Ethanac+Rd,+Menifee,+CA+92585" target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="form-card">
+            <h2>Contact form</h2>
+            <p class="form-note">This form is a placeholder and does not send yet. To contact the shop, call (951) 928-1966.</p>
+            <form id="contact-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel">
+                </div>
+                <div class="field full">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email">
+                </div>
+                <div class="field full">
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message"></textarea>
+                </div>
+                <div class="field full">
+                  <button class="button" type="submit">Submit</button>
+                </div>
+              </div>
+              <p class="form-status" id="form-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="checker" aria-hidden="true"></div>
+    <div class="footer-main">
+      <div class="wrap footer-grid">
+        <div>
+          <div class="footer-brand">LONG'S AUTOMOTIVE</div>
+          <p>Auto repair shop</p>
+          <p>Menifee, CA and nearby communities</p>
+        </div>
+        <div>
+          <p><a href="tel:+19519281966">(951) 928-1966</a></p>
+          <address>27411 Ethanac Rd<br>Menifee, CA 92585</address>
+          <p>Mon–Fri 8 AM–5 PM · Sat–Sun Closed</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home" data-page="home">Home</a>
+          <a href="#about" data-page="about">About</a>
+          <a href="#services" data-page="services">Services</a>
+          <a href="#hours" data-page="hours">Hours</a>
+          <a href="#contact" data-page="contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+    <div class="copyright">
+      <div class="wrap">Long's Automotive · Menifee, CA</div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const pageIds = ["home", "about", "services", "hours", "contact"];
+      const pages = [...document.querySelectorAll(".page")];
+      const pageLinks = [...document.querySelectorAll("[data-page]")];
+      const navWrap = document.querySelector(".nav-wrap");
+      const menuToggle = document.querySelector(".menu-toggle");
+
+      function showPage(id, updateHistory = true) {
+        const requested = pageIds.includes(id) ? id : "home";
+
+        pages.forEach((page) => {
+          const isActive = page.id === requested;
+          page.classList.toggle("active", isActive);
+          page.hidden = !isActive;
+        });
+
+        pageLinks.forEach((link) => {
+          if (link.closest(".main-nav")) {
+            if (link.dataset.page === requested) {
+              link.setAttribute("aria-current", "page");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          }
+        });
+
+        navWrap.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        window.scrollTo({ top: 0, behavior: "instant" });
+
+        if (updateHistory && location.hash !== "#" + requested) {
+          history.pushState({ page: requested }, "", "#" + requested);
+        }
+      }
+
+      pageLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          showPage(link.dataset.page);
+        });
+      });
+
+      menuToggle.addEventListener("click", () => {
+        const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!expanded));
+        navWrap.classList.toggle("open", !expanded);
+      });
+
+      window.addEventListener("popstate", () => {
+        showPage(location.hash.slice(1), false);
+      });
+
+      document.getElementById("contact-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.getElementById("form-status").textContent =
+          "This form does not send yet. Please call (951) 928-1966 to contact the shop.";
+      });
+
+      showPage(location.hash.slice(1) || "home", false);
+    })();
+  </script>
+</body>
+</html>
